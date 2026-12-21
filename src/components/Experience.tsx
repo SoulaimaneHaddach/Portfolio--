@@ -1,189 +1,87 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Briefcase, Cpu } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 import CounterAnimation from './CounterAnimation';
+import SectionHeading from './SectionHeading';
+import { experiences } from '@/data/experience';
+import { site } from '@/data/site';
 
-const experiences = [
-  {
-icon: Briefcase,
-title: 'Full-Stack Developer & Project Coordinator',
-company: 'HealthMap',
-period: '2024 - 2025',
-type: 'Team Collaboration',
-description:
-'Collaborated with a development team for 7 months to design and build a large-scale application. Contributed across frontend, backend, and database development while supporting project coordination and team workflows.',
-stack: [
-'React',
-'Node.js',
-'Express',
-'MySQL',
-'Git',
-'GitHub'
-],
-},
-  {
-icon: Cpu,
-title: 'Freelance IT Support Technician',
-company: 'Self-Employed',
-period: '2020 - Present',
-type: 'Freelance',
-description:
-'Provided hardware maintenance, system troubleshooting, operating system installation, performance optimization, networking setup, and technical support for home and business clients.',
-stack: [
-'Windows',
-'Linux',
-'Networking',
-'Hardware',
-'System Administration',
-'Troubleshooting'
-],
-},
+const stats = [
+  { value: site.stats.yearsExperience, suffix: '+', label: 'Years of hands-on experience' },
+  { value: site.stats.projectsCompleted, suffix: '+', label: 'Projects completed' },
+  { value: site.stats.teamCollaborationMonths, suffix: '', label: 'Months in a development team' },
 ];
 
 export default function Experience() {
-  const stats = [
-    { number: 5, suffix: '+', label: 'years of hands-on experience' },
-    { number: 14, suffix: '+', label: 'Projects Completed' },
-    { number: 7, suffix: '+', label: 'Months Team Collaboration' },
-  ];
-
   return (
-    <section id="experience" className="relative overflow-hidden px-4 py-24 text-slate-900 dark:text-slate-100">
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="inline-block"
-          >
-            <h2 className="mb-3 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-              Experience
-            </h2>
-          </motion.div>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-slate-600 dark:text-slate-300"
-          >
-            Professional background and learning journey
-          </motion.p>
-        </motion.div>
-
-        <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white/75 p-6 transition-all dark:border-slate-800 dark:bg-slate-900/85"
-            >
-<div className="absolute inset-0 bg-slate-200/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:bg-slate-800/40" />
-              
-              <div className="relative">
-                <div className="mb-1 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                  <CounterAnimation end={stat.number} suffix={stat.suffix} />
-                </div>
-                <div className="text-sm text-slate-600 dark:text-slate-300">
-                  {stat.label}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+    <section id="experience" className="px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="reveal">
+          <SectionHeading
+            eyebrow="Experience"
+            icon={Briefcase}
+            title="Experience & Education"
+            description="Professional background and learning journey."
+          />
         </div>
 
-        {/* Timeline experiences */}
-        <div className="space-y-6">
-          {experiences.map((exp, index) => {
-            const IconComponent = exp.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="group relative rounded-xl border border-slate-200 bg-white/75 p-4 transition-all duration-300 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/85 dark:hover:border-slate-700 sm:p-6"
-              >
-                {/* Subtle line accent */}
-                <div className="absolute bottom-0 left-0 top-0 w-1 rounded-l-xl bg-slate-200 opacity-80" />
-                
-                <div className="flex gap-4">
-                  {/* Icon */}
-                  <motion.div 
-                    className="flex-shrink-0"
-                    transition={{ duration: 0.2 }}
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 shadow-sm transition-colors duration-200 dark:border-slate-700 dark:bg-slate-800">
-                      <IconComponent className="h-6 w-6 text-black dark:text-slate-100" />
-                    </div>
-                  </motion.div>
+        <dl className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+          {stats.map(({ value, suffix, label }) => (
+            // A <div> may group each <dt>/<dd> pair inside a <dl>.
+            <div key={label} className="reveal card flex flex-col-reverse p-6">
+              <dt className="text-sm text-slate-600 dark:text-slate-300">{label}</dt>
+              <dd className="mb-1 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
+                <CounterAnimation end={value} suffix={suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-                  {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-4 mb-2">
-                      <div>
-                        <h3 className="mb-1 text-lg font-semibold text-slate-900 transition-colors duration-300 dark:text-white">
-                          {exp.title}
-                        </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300">
-                          {exp.company}
-                        </p>
-                      </div>
-                      <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-3 text-sm flex-shrink-0">
-                        <motion.span 
-                          className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm"
-                          transition={{ duration: 0.2 }}
-                        >
-                          {exp.type}
-                        </motion.span>
-                        <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300 sm:text-sm">
-                          {exp.period}
-                        </span>
-                      </div>
+        <ol className="space-y-6">
+          {experiences.map(({ title, company, period, type, description, stack, icon: Icon }) => (
+            <li key={title}>
+              <div className="reveal">
+                <div className="card relative overflow-hidden p-5 transition-colors hover:border-slate-300 dark:hover:border-slate-700 sm:p-6">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-1 bg-slate-300 dark:bg-slate-700"
+                  />
+
+                  <div className="flex gap-4">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-md border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                      <Icon className="h-6 w-6 text-slate-900 dark:text-slate-100" aria-hidden="true" />
                     </div>
 
-                    <p className="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {exp.description}
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                          <h3 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
+                          <p className="text-sm text-slate-600 dark:text-slate-300">{company}</p>
+                        </div>
+                        <div className="flex flex-shrink-0 flex-wrap gap-2 text-xs font-semibold">
+                          <span className="rounded bg-slate-900 px-3 py-1.5 text-white dark:bg-slate-100 dark:text-slate-900">
+                            {type}
+                          </span>
+                          <span className="rounded bg-slate-100 px-3 py-1.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            {period}
+                          </span>
+                        </div>
+                      </div>
 
-                    {/* Tech Stack with stagger animation and colors*/}
-                    {exp.stack.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-4">
-                        {exp.stack.map((tech, i) => {
-                        return (
-                          <motion.span
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.3, delay: i * 0.05 }}
-                            viewport={{ once: true }}
-                            className="cursor-default rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 shadow-sm transition-all"
-                          >
+                      <p className="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
+
+                      <ul className="flex flex-wrap gap-2" aria-label="Technologies and skills">
+                        {stack.map((tech) => (
+                          <li key={tech} className="chip">
                             {tech}
-                          </motion.span>
-                        );
-                      })}
-                      </div>
-                    )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

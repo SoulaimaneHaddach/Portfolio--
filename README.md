@@ -1,9 +1,8 @@
 # Portfolio Website
 
-Personal portfolio website for Haddach Soulaimane, built with Next.js, React,
-TypeScript, Tailwind CSS, Framer Motion, and Lucide React. It presents selected
-projects, technical skills, professional experience, and contact details in a
-responsive single-page experience.
+Personal portfolio website for Soulaimane Haddach, built with Next.js, React,
+TypeScript, and Tailwind CSS. It presents selected projects, technical skills,
+professional experience, and contact details in a responsive single-page site.
 
 ## Live Demo
 
@@ -11,19 +10,20 @@ responsive single-page experience.
 
 ## Features
 
-- Responsive portfolio layout for desktop and mobile.
+- Responsive layout for desktop and mobile, with light and dark themes.
 - Hero, projects, skills, experience, and contact sections.
-- Animated reveals, typing effects, counters, tilt cards, magnetic buttons, and
-	scroll progress.
-- Light and dark theme support.
-- Contact form with client-side validation and Formspree submission.
-- Separate privacy and terms pages.
+- Project cards with screenshot carousels and an accessible details dialog.
+- Contact form with client-side validation, spam honeypot, and Formspree delivery.
+- SEO basics: per-page metadata, generated Open Graph image, `robots.txt`,
+  `sitemap.xml`, and JSON-LD structured data.
+- Respects `prefers-reduced-motion` for all animations.
+- Separate privacy and terms pages, plus a custom 404 page.
 
 ## Tech Stack
 
 - **Framework:** Next.js 14 with the App Router
 - **Language:** TypeScript
-- **UI:** React, Tailwind CSS, Framer Motion, Lucide React
+- **UI:** React, Tailwind CSS, Lucide React
 - **Deployment:** Netlify
 
 ## Getting Started
@@ -35,17 +35,13 @@ responsive single-page experience.
 
 ### Installation
 
-Clone the repository and install its dependencies:
-
 ```bash
-git clone https://github.com/solaymane403/Portfolio--.git
+git clone https://github.com/SoulaimaneHaddach/Portfolio--.git
 cd Portfolio--
 npm install
 ```
 
 ### Development
-
-Start the local development server:
 
 ```bash
 npm run dev
@@ -55,8 +51,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Production build
 
-Create and run a production build:
-
 ```bash
 npm run build
 npm start
@@ -64,36 +58,47 @@ npm start
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create an optimized production build |
-| `npm start` | Start the production server |
-| `npm run lint` | Run the Next.js ESLint command |
+| Command             | Description                           |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start the development server          |
+| `npm run build`     | Create an optimized production build  |
+| `npm start`         | Start the production server           |
+| `npm run lint`      | Run ESLint                            |
+| `npm run typecheck` | Type-check the project with TypeScript |
 
 ## Project Structure
 
 ```text
 src/
-├── app/              # App Router pages, layout, and global styles
-├── components/       # Portfolio sections and interactive UI components
-├── data/             # Project and skill data
-└── hooks/            # Shared React hooks, including theme handling
+├── app/              # Pages, layout, metadata routes (OG image, robots, sitemap)
+├── components/       # Page sections and shared UI components
+├── data/             # Site content: personal details, projects, skills, experience
+├── hooks/            # Shared React hooks
+└── lib/              # Small framework-agnostic helpers
 public/               # Static files served from the site root
+└── projects/         # Project screenshots (JPEG, 1280px wide)
 ```
 
-The contact form submits to the Formspree endpoint configured in
-`src/components/Contact.tsx`. Update that endpoint there if the form is moved to
-a different Formspree form.
+## Editing Content
+
+All content lives in `src/data/`, so most updates don't touch components:
+
+- `site.ts` – name, contact details, social links, CV path, avatar, and the
+  headline stats shown in the hero and experience sections.
+- `projects.ts` – project cards. Add screenshots to `public/projects/` and
+  reference them as `/projects/<file>.jpg`. Keep images around 1280px wide.
+- `skills.ts` – skill groups.
+- `experience.ts` – work history.
+
+The contact form posts to the Formspree endpoint defined in
+`src/components/Contact.tsx`.
 
 ## Pages
 
-- `/` - Main portfolio page
-- `/privacy` - Privacy policy
-- `/terms` - Terms of use
+- `/` – Main portfolio page
+- `/privacy` – Privacy policy
+- `/terms` – Terms of service
 
 ## Deployment
 
-The project is configured for deployment on Netlify. Build the site with
-`npm run build`; Netlify can use the repository's `netlify.toml` configuration
-for the deployment settings.
+The site is deployed on Netlify using the settings in `netlify.toml`.

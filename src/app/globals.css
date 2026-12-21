@@ -5,112 +5,93 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps section headings clear of the fixed navbar when jumping to an anchor. */
+    scroll-padding-top: 5rem;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
     @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
   }
 
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-slate-900 dark:outline-slate-100;
+  }
+
   ::selection {
-    @apply bg-slate-300/40 text-slate-50;
-  }
-}
-
-@layer components {
-  .btn-primary {
-    @apply flex items-center gap-2 rounded-xl bg-slate-100 px-6 py-3 font-semibold text-slate-950 shadow-sm transition-colors duration-200 hover:bg-white;
+    @apply bg-slate-900 text-white dark:bg-slate-200 dark:text-slate-900;
   }
 
-  .btn-secondary {
-    @apply flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-900 transition-colors duration-200 hover:border-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800;
-  }
-
-}
-
-@layer utilities {
-  .hero-enter,
-  .hero-enter-left,
-  .hero-enter-right,
-  .hero-enter-up {
-    opacity: 0;
-    animation-fill-mode: forwards;
-  }
-
-  .hero-enter {
-    animation: hero-fade-in 0.6s ease-out 0.8s forwards;
-  }
-
-  .hero-enter-left {
-    animation: hero-slide-left 0.8s ease-out forwards;
-  }
-
-  .hero-enter-right {
-    animation: hero-slide-right 0.8s ease-out 0.2s forwards;
-  }
-
-  .hero-enter-up {
-    animation: hero-slide-up 0.6s ease-out forwards;
-  }
-
-  .hero-delay-400 { animation-delay: 0.4s; }
-  .hero-delay-500 { animation-delay: 0.5s; }
-  .hero-delay-600 { animation-delay: 0.6s; }
-  .hero-delay-700 { animation-delay: 0.7s; }
-  .hero-delay-800 { animation-delay: 0.8s; }
-  .hero-delay-1500 { animation-delay: 1.5s; }
-
-  .hero-social { animation-delay: 0.8s; }
-  .hero-stat { animation-delay: 1s; }
-  .hero-stat:nth-child(2) { animation-delay: 1.15s; }
-  .hero-stat:nth-child(3) { animation-delay: 1.3s; }
-
-  @keyframes hero-fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes hero-slide-left {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  @keyframes hero-slide-right {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  @keyframes hero-slide-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 12px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-gray-100 dark:bg-gray-900;
+    @apply bg-slate-100 dark:bg-slate-900;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-gradient-to-b from-primary-500 to-blue-600;
+    @apply rounded-full border-[3px] border-solid border-slate-100 bg-slate-400 dark:border-slate-900 dark:bg-slate-600;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply from-primary-600 to-blue-700;
+    @apply bg-slate-500;
   }
 
-  /* Hide scrollbar for Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+ * Scroll reveal, driven by CSS scroll position instead of JavaScript: content is never
+ * hidden waiting for scripts to load, and browsers without scroll-driven animation
+ * support (or users who prefer reduced motion) simply see it without the effect.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-6 py-3 font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white;
   }
 
-  /* Hide scrollbar for IE, Edge and Firefox */
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800;
   }
 
-  /* Keep utility layering simple and deliberate */
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white/80 shadow-sm dark:border-slate-800 dark:bg-slate-900/85;
+  }
+
+  .chip {
+    @apply rounded border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200;
+  }
+
+  .icon-button {
+    @apply rounded-md border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
 }

@@ -1,392 +1,278 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, Zap, CheckCircle, AlertCircle } from 'lucide-react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { AlertCircle, CheckCircle, Mail, MapPin, MessageCircle, Phone, Send, Zap } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import { externalLinkProps, site } from '@/data/site';
 
-interface FormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpwoonea';
+const STATUS_RESET_MS = 6000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-interface FormErrors {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
+type FieldName = 'name' | 'email' | 'subject' | 'message';
+type FormValues = Record<FieldName, string>;
+type FormErrors = Partial<Record<FieldName, string>>;
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
-export default function Contact() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  const [status, setStatus] = useState<FormStatus>('idle');
-  const [errors, setErrors] = useState<FormErrors>({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+const emptyForm: FormValues = { name: '', email: '', subject: '', message: '' };
 
-  const validateForm = () => {
-    const newErrors = {
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    };
-    
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-    
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
-    }
-    
-    if (!formData.subject.trim()) {
-      newErrors.subject = 'Subject is required';
-    }
-    
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-    } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters';
-    }
-    
-    setErrors(newErrors);
-    return !newErrors.name && !newErrors.email && !newErrors.subject && !newErrors.message;
+function validate(values: FormValues): FormErrors {
+  const errors: FormErrors = {};
+
+  if (!values.name.trim()) errors.name = 'Name is required';
+
+  if (!values.email.trim()) errors.email = 'Email is required';
+  else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = 'Please enter a valid email';
+
+  if (!values.subject.trim()) errors.subject = 'Subject is required';
+
+  if (!values.message.trim()) errors.message = 'Message is required';
+  else if (values.message.trim().length < 10) errors.message = 'Message must be at least 10 characters';
+
+  return errors;
+}
+
+const contactMethods = [
+  { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: Phone, label: 'Phone / WhatsApp', value: site.phone.display, href: site.phone.whatsappUrl },
+  { icon: MapPin, label: 'Location', value: site.location, href: null },
+];
+
+export default function Contact() {
+  const [values, setValues] = useState<FormValues>(emptyForm);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<FormStatus>('idle');
+
+  useEffect(() => {
+    if (status !== 'success' && status !== 'error') return;
+
+    const timeout = window.setTimeout(() => setStatus('idle'), STATUS_RESET_MS);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const name = event.target.name as FieldName;
+    setValues((current) => ({ ...current, [name]: event.target.value }));
+    setErrors((current) => ({ ...current, [name]: undefined }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
-    
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const validationErrors = validate(values);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
+
     setStatus('sending');
-    setErrors({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    });
 
     try {
-
-      const response = await fetch('https://formspree.io/f/xpwoonea', {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        // FormData includes the hidden _gotcha honeypot field Formspree uses to filter spam.
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
       });
-      if (response.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setTimeout(() => setStatus('idle'), 5000);
-      } else {
-        throw new Error('Failed to send message');
-      }
+
+      if (!response.ok) throw new Error(`Formspree responded with ${response.status}`);
+
+      setValues(emptyForm);
+      setStatus('success');
     } catch (error) {
       console.error('Error sending message:', error);
       setStatus('error');
-      setTimeout(() => setStatus('idle'), 5000);
     }
   };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    if (errors[name as keyof FormErrors]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'soulaimanok@gmail.com',
-      href: 'mailto:soulaimanok@gmail.com',
-      color: 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900',
-    },
-    {
-      icon: Phone,
-      label: 'Phone / WhatsApp',
-      value: '+212 773 171 275',
-      href: 'https://wa.me/212631843619',
-      color: 'bg-emerald-600 text-white',
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Morocco',
-      href: null,
-      color: 'bg-sky-600 text-white',
-    },
-  ];
 
   return (
-    <section id="contact" className="py-20">
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="transition-all duration-500">
-          {/* Header with badge */}
-          <div className="mb-16 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-              <Zap className="h-4 w-4" />
-              Let&apos;s Connect
+    <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          eyebrow="Let's Connect"
+          icon={Zap}
+          title="Get In Touch"
+          description="Have a project in mind? Let's work together to bring your ideas to life."
+        />
+
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div className="space-y-6">
+            <div className="card p-8">
+              <h3 className="mb-4 flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
+                <MessageCircle className="h-6 w-6 text-slate-700 dark:text-slate-200" aria-hidden="true" />
+                Let&apos;s Talk
+              </h3>
+              <p className="leading-relaxed text-slate-600 dark:text-slate-300">
+                I&apos;m always interested in hearing about new projects and opportunities. Whether you have a
+                question or just want to say hi, feel free to reach out!
+              </p>
             </div>
-            
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl">
-              Get In Touch
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-              Have a project in mind? Let&apos;s work together to bring your ideas to life
-            </p>
+
+            <ul className="space-y-4">
+              {contactMethods.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="card flex items-center gap-4 p-5">
+                  <span className="inline-flex rounded-md bg-slate-900 p-3 text-white dark:bg-slate-100 dark:text-slate-900">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                      {label}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        {...externalLinkProps(href)}
+                        className="break-all font-semibold text-slate-900 transition-colors hover:text-slate-600 dark:text-white dark:hover:text-slate-300"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="font-semibold text-slate-900 dark:text-white">{value}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={site.phone.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-md bg-emerald-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-emerald-500"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Chat on WhatsApp
+            </a>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div className="relative">
-                <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-sm transition-all dark:border-slate-800 dark:bg-slate-900/85">
-                  <div className="mb-4 flex items-center gap-3">
-                    <MessageCircle className="h-6 w-6 text-slate-700 dark:text-slate-200" />
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Let&apos;s Talk
-                    </h3>
-                  </div>
-                  <p className="leading-relaxed text-slate-600 dark:text-slate-300">
-                    I&apos;m always interested in hearing about new projects and opportunities. 
-                    Whether you have a question or just want to say hi, feel free to reach out!
-                  </p>
-                </div>
-              </div>
+          <form onSubmit={handleSubmit} noValidate className="card space-y-6 p-8">
+            <Field
+              name="name"
+              label="Your Name"
+              value={values.name}
+              error={errors.name}
+              onChange={handleChange}
+              autoComplete="name"
+              placeholder="John Doe"
+            />
+            <Field
+              name="email"
+              label="Your Email"
+              type="email"
+              value={values.email}
+              error={errors.email}
+              onChange={handleChange}
+              autoComplete="email"
+              placeholder="john@example.com"
+            />
+            <Field
+              name="subject"
+              label="Subject"
+              value={values.subject}
+              error={errors.subject}
+              onChange={handleChange}
+              placeholder="Project Inquiry"
+            />
+            <Field
+              name="message"
+              label="Message"
+              multiline
+              value={values.message}
+              error={errors.message}
+              onChange={handleChange}
+              placeholder="Tell me about your project..."
+            />
 
-              {/* Contact Cards */}
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => {
-                  const IconComponent = info.icon;
-                  
-                  return (
-                    <div
-                      key={index}
-                      className="group relative transition-colors duration-200 hover:bg-slate-100/70 dark:hover:bg-slate-900/60"
-                    >
-                      <div className="relative rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/85">
-                        <div className="flex items-center gap-4">
-                          <div className={`inline-flex rounded-xl p-3 ${info.color}`}>
-                            <IconComponent className="h-5 w-5" />
-                          </div>
-                          <div className="flex-1">
-                            <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
-                              {info.label}
-                            </p>
-                            {info.href ? (
-                              <a
-                                href={info.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-semibold text-slate-900 transition-colors hover:text-slate-600 dark:text-white dark:hover:text-slate-300"
-                              >
-                                {info.value}
-                              </a>
-                            ) : (
-                              <p className="font-semibold text-slate-900 dark:text-white">
-                                {info.value}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+            {/* Honeypot: hidden from people, filled in by bots. */}
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-              {/* Quick Contact Button */}
-              <a
-                href="https://wa.me/212631843619"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-emerald-500"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Chat on WhatsApp
-              </a>
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className={`inline-flex w-full items-center justify-center gap-3 rounded-md px-8 py-4 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+                status === 'success'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-900 text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white'
+              }`}
+            >
+              {status === 'sending' ? (
+                <>
+                  <span
+                    className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent"
+                    aria-hidden="true"
+                  />
+                  Sending...
+                </>
+              ) : status === 'success' ? (
+                <>
+                  <CheckCircle className="h-5 w-5" aria-hidden="true" />
+                  Message Sent!
+                </>
+              ) : (
+                <>
+                  <Send className="h-5 w-5" aria-hidden="true" />
+                  Send Message
+                </>
+              )}
+            </button>
+
+            <div aria-live="polite">
+              {status === 'success' && (
+                <p className="flex items-center justify-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-400">
+                  <CheckCircle className="h-5 w-5" aria-hidden="true" />
+                  Thank you! I&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="flex items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 p-4 text-center text-sm font-medium text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400">
+                  <AlertCircle className="h-5 w-5" aria-hidden="true" />
+                  Something went wrong. Please try again or email me directly.
+                </p>
+              )}
             </div>
-
-            {/* Contact Form */}
-            <div>
-              <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-slate-200 bg-white/80 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900/85">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-                  >
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 transition-colors placeholder:text-gray-400 focus:border-slate-900 focus:outline-none dark:bg-slate-800 dark:text-white ${
-                      errors.name ? 'border-red-500' : 'border-gray-200 dark:border-gray-600'
-                    }`}
-                    placeholder="John Doe"
-                  />
-                  {errors.name && (
-                    <p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.name}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-                  >
-                    Your Email *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 transition-colors placeholder:text-gray-400 focus:border-slate-900 focus:outline-none dark:bg-slate-800 dark:text-white ${
-                      errors.email ? 'border-red-500' : 'border-gray-200 dark:border-gray-600'
-                    }`}
-                    placeholder="john@example.com"
-                  />
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-                  >
-                    Subject *
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 transition-colors placeholder:text-gray-400 focus:border-slate-900 focus:outline-none dark:bg-slate-800 dark:text-white ${
-                      errors.subject ? 'border-red-500' : 'border-gray-200 dark:border-gray-600'
-                    }`}
-                    placeholder="Project Inquiry"
-                  />
-                  {errors.subject && (
-                    <p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.subject}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={5}
-                    className={`w-full resize-none rounded-xl border bg-white px-4 py-3 text-gray-900 transition-colors placeholder:text-gray-400 focus:border-slate-900 focus:outline-none dark:bg-slate-800 dark:text-white ${
-                      errors.message ? 'border-red-500' : 'border-gray-200 dark:border-gray-600'
-                    }`}
-                    placeholder="Tell me about your project..."
-                  />
-                  {errors.message && (
-                    <p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className={`inline-flex w-full items-center justify-center gap-3 rounded-xl px-8 py-4 font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-                    status === 'success' ? 'bg-emerald-600' : 'bg-slate-900 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200'
-                  }`}
-                >
-                  {status === 'sending' ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin relative z-10" />
-                      <span className="relative z-10">Sending...</span>
-                    </>
-                  ) : status === 'success' ? (
-                    <>
-                      <CheckCircle className="w-5 h-5 relative z-10" />
-                      <span className="relative z-10">Message Sent!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform" />
-                      <span className="relative z-10">Send Message</span>
-                    </>
-                  )}
-                </button>
-
-                {status === 'success' && (
-                  <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl animate-pulse">
-                      <p className="text-green-700 dark:text-green-400 text-center text-sm font-medium flex items-center justify-center gap-2">
-                      <CheckCircle className="w-5 h-5" />
-                      Thank you! I&apos;ll get back to you soon.
-                    </p>
-                  </div>
-                )}
-
-                {status === 'error' && (
-                  <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl animate-pulse">
-                    <p className="text-red-700 dark:text-red-400 text-center text-sm font-medium flex items-center justify-center gap-2">
-                      <AlertCircle className="w-5 h-5" />
-                      Oops! Something went wrong. Please try again.
-                    </p>
-                  </div>
-                )}
-              </form>
-            </div>
-          </div>
+          </form>
         </div>
       </div>
     </section>
+  );
+}
+
+interface FieldProps {
+  name: FieldName;
+  label: string;
+  value: string;
+  error?: string;
+  onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  placeholder: string;
+  type?: 'text' | 'email';
+  autoComplete?: string;
+  multiline?: boolean;
+}
+
+function Field({ name, label, error, multiline = false, type = 'text', ...inputProps }: FieldProps) {
+  const errorId = `${name}-error`;
+  const sharedProps = {
+    id: name,
+    name,
+    required: true,
+    'aria-invalid': Boolean(error),
+    'aria-describedby': error ? errorId : undefined,
+    className: `w-full rounded-md border bg-white px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:bg-slate-800 dark:text-white dark:focus:border-slate-300 dark:focus:ring-slate-100/10 ${
+      error ? 'border-red-500 dark:border-red-500' : 'border-slate-200 dark:border-slate-600'
+    } ${multiline ? 'resize-none' : ''}`,
+    ...inputProps,
+  };
+
+  return (
+    <div>
+      <label htmlFor={name} className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+        {label} <span aria-hidden="true">*</span>
+      </label>
+      {multiline ? <textarea rows={5} {...sharedProps} /> : <input type={type} {...sharedProps} />}
+      {error && (
+        <p id={errorId} className="mt-1 flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
+          <AlertCircle className="h-4 w-4" aria-hidden="true" />
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

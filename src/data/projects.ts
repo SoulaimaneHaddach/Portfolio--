@@ -1,103 +1,116 @@
+export type ProjectCategory = 'fullstack' | 'frontend' | 'ai' | 'systems';
+
 export interface Project {
-  id: number;
+  slug: string;
   title: string;
+  /** One or two sentences shown on the card. */
   description: string;
-  longDescription: string;
-  image: string | string[]; 
+  /** Optional longer write-up shown in the details dialog. */
+  longDescription?: string;
+  images: string[];
   techStack: string[];
   liveUrl: string | null;
-  githubUrl: string;
-  category: 'frontend' | 'fullstack' | 'ai' | 'static';
+  githubUrl: string | null;
+  category: ProjectCategory;
   featured: boolean;
 }
 
+export const categoryLabels: Record<ProjectCategory, string> = {
+  fullstack: 'Full-Stack',
+  frontend: 'Frontend',
+  ai: 'AI & ML',
+  systems: 'Systems',
+};
+
 export const projects: Project[] = [
-    {
-    id: 1,
-    title: "Doctor Finder",
-    description: "A healthcare platform that helps patients find doctors by location and specialty, explore doctor profiles, and book appointments easily.",
-    longDescription: "A healthcare platform that helps patients find doctors by location and specialty, explore doctor profiles, and book appointments easily.",
-    image: ["apphealth.jpg", "apphealth2.png", "apphealth3.png"],
-    techStack: ["React Native", "React", "Java", "Spring Boot", "MySQL", "REST APIs", "Git"],
-    liveUrl: null,
-    githubUrl: "https://github.com/SoulaimaneHaddach",
-    category: "fullstack",
-    featured: true,
-  },
-{
-  id: 2,
-  title: "Weather Dashboard",
-  description: "A responsive weather app with real-time forecasts and modern UI.",
-  longDescription:
-    "The Weather Dashboard is a sleek and responsive web application that provides real-time weather data and a detailed 5-day forecast for any city worldwide. Built with React, TypeScript, Tailwind CSS, and Webpack, it offers a clean interface, smooth performance, and accurate data powered by the OpenWeatherMap API.",
-  image: ["weather-1.png", "weather-2.png", "weather-3.png"],
-  techStack: ["React", "TypeScript", "Tailwind CSS", "Webpack", "OpenWeatherMap API"],
-  liveUrl: "https://weather-oha.netlify.app/",
-  githubUrl: "https://github.com/SoulaimaneHaddach/Weather-dashboard",
-  category: "frontend",
-  featured: false,
-},
   {
-    id: 3,
-    title: "Tic-Tac-Toe-Game",
-    description: "Tic-Tac-Toe Game — Play for free against the AI (Easy / Medium / Hard) without logging in. Ranked play, the dashboard, and multiplayer require you to log in.",
-    longDescription: "Tech Stack: React 18, Tailwind CSS, PostCSS, Autoprefixer, Axios, STOMP, SockJS, Context API, lucide-react, React Testing Library, Jest, JDK 25, Maven Wrapper, MySQL, PowerShell.",
-    image: ["gamehub-1.png","gamehub-2.png","gamehub-3.png"],
-    techStack: ["React 18", "Tailwind CSS", "PostCSS", "Axios", "STOMP", "SockJS", "lucide-react",  "JDK 25", "Maven Wrapper", "MySQL"],
-    liveUrl: "https://takigame.netlify.app",
-    githubUrl: "https://github.com/SoulaimaneHaddachTic-Tac-Toe-Game.git",
-    category: "frontend",
+    slug: 'doctor-finder',
+    title: 'Doctor Finder',
+    description:
+      'A healthcare platform that helps patients find doctors by location and specialty, explore doctor profiles, and book appointments easily.',
+    images: [
+      '/projects/doctor-finder-1.jpg',
+      '/projects/doctor-finder-2.jpg',
+      '/projects/doctor-finder-3.jpg',
+    ],
+    techStack: ['React Native', 'React', 'Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Git'],
+    liveUrl: null,
+    githubUrl: null,
+    category: 'fullstack',
     featured: true,
   },
   {
-    id: 4,
-    title: "LocalMind",
-    description: "private AI chat application that runs language models directly in your browser.",
-    longDescription: "LocalMind is a browser-based AI application designed to run language models locally using WebGPU. It focuses on privacy by keeping conversations on the user's device, with no external AI API required for local inference. The goal is to make AI more private, accessible, and capable of running without a remote processing server.",
-    image: ["LocalMind.png"],
-    techStack: ["Next.js", "TypeScript", "Transformers.js", "WebGPU", "IndexedDB"],
-    liveUrl: null,
-    githubUrl: "https://github.com/SoulaimaneHaddach/localmind-ai",
-    category: "ai",
+    slug: 'weather-dashboard',
+    title: 'Weather Dashboard',
+    description: 'A responsive weather app with real-time forecasts and a clean, modern UI.',
+    longDescription:
+      'The Weather Dashboard is a responsive web application that provides real-time weather data and a detailed 5-day forecast for any city worldwide. Built with React, TypeScript, Tailwind CSS, and Webpack, it offers a clean interface, smooth performance, and accurate data powered by the OpenWeatherMap API.',
+    images: [
+      '/projects/weather-dashboard-1.jpg',
+      '/projects/weather-dashboard-2.jpg',
+      '/projects/weather-dashboard-3.jpg',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Webpack', 'OpenWeatherMap API'],
+    liveUrl: 'https://weather-oha.netlify.app/',
+    githubUrl: 'https://github.com/SoulaimaneHaddach/Weather-dashboard',
+    category: 'frontend',
     featured: false,
   },
-{
-  id: 5,
-  title: "Nomi",
-  description:
-    "A full-stack platform for cafés and restaurants.",
-  longDescription:
-    "Nomi is a full-stack web platform designed to modernize the dining experience by bringing digital menus to café and restaurant tables. It allows business owners to manage products, categories, prices, descriptions, images, and translations through a private dashboard. Customers can browse responsive menus through public links or QR codes, with support for multiple languages, including Arabic RTL. The platform also includes a dedicated administrator dashboard for business management, activation, suspension, and menu view tracking, alongside secure authentication and account recovery.",
-  image: ["nomi1.png", "nomi2.png", "nomi3.png"],
-  techStack: [
-    "React",
-    "TypeScript",
-    "Vite",
-    "Node.js",
-    "Express.js",
-    "Prisma",
-    "MySQL"
-  ],
-  liveUrl: "https://nomisoul.netlify.app/",
-  githubUrl: "https://github.com/SoulaimaneHaddach/Nomi",
-  category: "fullstack",
-  featured: false,
-},
-{
-  id: 6,
-  title: "Mini-Shell",
-  description: "A Unix Shell Built in C",
-  longDescription:
-    "I built a small Unix shell using C to understand what happens behind the terminal when a command is executed.",
-  image: ["MiniShell.png"],
-  techStack: ["C"],
-  liveUrl: "https://github.com/SoulaimaneHaddach/Mini-Shell",
-  githubUrl: "https://github.com/SoulaimaneHaddach/Mini-Shell",
-  category: "static",
-  featured: true,
-},
-
-
+  {
+    slug: 'tic-tac-toe',
+    title: 'Tic-Tac-Toe Game',
+    description:
+      'A real-time Tic-Tac-Toe game with AI opponents, ranked matches, and online multiplayer.',
+    longDescription:
+      'Play against an AI opponent on Easy, Medium, or Hard without creating an account. Signing in unlocks ranked play, a personal dashboard, and real-time multiplayer over WebSockets (STOMP and SockJS). The React frontend manages state with the Context API and is tested with Jest and React Testing Library; the Java backend is built with Maven and stores data in MySQL.',
+    images: [
+      '/projects/tic-tac-toe-1.jpg',
+      '/projects/tic-tac-toe-2.jpg',
+      '/projects/tic-tac-toe-3.jpg',
+    ],
+    techStack: ['React', 'Tailwind CSS', 'Java', 'MySQL', 'WebSockets', 'Axios', 'Jest'],
+    liveUrl: 'https://takigame.netlify.app',
+    githubUrl: 'https://github.com/SoulaimaneHaddach/Tic-Tac-Toe-Game',
+    category: 'fullstack',
+    featured: true,
+  },
+  {
+    slug: 'localmind',
+    title: 'LocalMind',
+    description: 'A private AI chat application that runs language models directly in the browser.',
+    longDescription:
+      "LocalMind is a browser-based AI application that runs language models locally using WebGPU. It focuses on privacy by keeping conversations on the user's device, with no external AI API required for inference. The goal is to make AI more private, accessible, and able to run without a remote processing server.",
+    images: ['/projects/localmind-1.jpg'],
+    techStack: ['Next.js', 'TypeScript', 'Transformers.js', 'WebGPU', 'IndexedDB'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/SoulaimaneHaddach/localmind-ai',
+    category: 'ai',
+    featured: false,
+  },
+  {
+    slug: 'nomi',
+    title: 'Nomi',
+    description: 'A full-stack digital menu platform for cafés and restaurants.',
+    longDescription:
+      'Nomi modernizes the dining experience by bringing digital menus to café and restaurant tables. Business owners manage products, categories, prices, descriptions, images, and translations from a private dashboard. Customers browse responsive menus through public links or QR codes, with support for multiple languages including Arabic (RTL). A dedicated administrator dashboard handles business activation, suspension, and menu view tracking, alongside secure authentication and account recovery.',
+    images: ['/projects/nomi-1.jpg', '/projects/nomi-2.jpg', '/projects/nomi-3.jpg'],
+    techStack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'Prisma', 'MySQL'],
+    liveUrl: 'https://nomisoul.netlify.app/',
+    githubUrl: 'https://github.com/SoulaimaneHaddach/Nomi',
+    category: 'fullstack',
+    featured: false,
+  },
+  {
+    slug: 'mini-shell',
+    title: 'Mini-Shell',
+    description: 'A minimal Unix shell written in C.',
+    longDescription:
+      'A small Unix shell built in C to understand what happens behind the terminal when a command is executed.',
+    images: ['/projects/mini-shell-1.jpg'],
+    techStack: ['C', 'Unix'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/SoulaimaneHaddach/Mini-Shell',
+    category: 'systems',
+    featured: true,
+  },
 ];
-
-export const featuredProjects = projects.filter(p => p.featured);

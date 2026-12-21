@@ -124,15 +124,29 @@ export default function ParticleSystem() {
       animate();
     }
 
+    let lastWidth = window.innerWidth;
+
     const handleResize = () => {
       setCanvasSize();
-      particles = buildParticles();
+
+      // Mobile browsers fire resize when the address bar shows or hides while scrolling.
+      // Only respawn particles when the width changes; otherwise keep them on screen.
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        particles = buildParticles();
+      } else {
+        const h = window.innerHeight;
+        particles.forEach((particle) => {
+          particle.y = Math.min(particle.y, h);
+        });
+      }
+
       if (prefersReducedMotion) {
         drawStatic();
       }
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     const themeObserver = new MutationObserver(() => {
       if (prefersReducedMotion) {
