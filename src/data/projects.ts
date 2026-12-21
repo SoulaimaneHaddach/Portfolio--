@@ -30,19 +30,23 @@ export const projects: Project[] = [
     title: 'Doctor Finder',
     description:
       'A healthcare platform that helps patients find doctors by location and specialty, explore doctor profiles, and book appointments easily.',
+    longDescription:
+      'DoctorFinder helps patients find a doctor near them, on a map or in a list, filter by specialty, and book an appointment from their phone. I built it with a teammate in three parts: a React Native mobile app for patients and doctors, a Next.js admin panel, and a Spring Boot + MySQL backend. Doctors get new bookings in real time through WebSockets and push notifications, and the app works in English, French, and Arabic.',
     highlights: [
-      'Search for doctors by location and specialty',
-      'Browse detailed doctor profiles',
-      'Book appointments easily',
+      "Patients find doctors on a map or in a list, filter by specialty, and book from a doctor's profile",
+      'Doctors accept or reject bookings and manage their profile and working hours',
+      'New bookings arrive in real time over WebSockets and as push notifications',
+      'Admin panel to manage doctors (including CSV import and verification), users, specialties, and appointments',
+      'Available in English, French, and Arabic',
     ],
     images: [
       '/projects/doctor-finder-1.jpg',
       '/projects/doctor-finder-2.jpg',
       '/projects/doctor-finder-3.jpg',
     ],
-    techStack: ['React Native', 'React', 'Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Git'],
+    techStack: ['React Native', 'Next.js', 'Spring Boot', 'MySQL', 'Expo', 'TypeScript', 'Java', 'WebSockets'],
     liveUrl: null,
-    githubUrl: null,
+    githubUrl: 'https://github.com/SoulaimaneHaddach/DoctorFinder_project',
     category: 'fullstack',
     featured: true,
   },
@@ -138,6 +142,14 @@ export const projects: Project[] = [
     description: 'A minimal Unix shell written in C.',
     longDescription:
       'A small Unix shell built in C to understand what happens behind the terminal when a command is executed.',
+    highlights: [
+      'Runs programs from $PATH (like ls, cat, and echo) with arguments',
+      'Built-in commands: cd, pwd, and exit',
+      'Expands environment variables such as $HOME, $USER, and $PATH',
+      'Output redirection to a file with >',
+      'Runs each command in its own process with fork(), execve(), and waitpid()',
+      'Written in C from scratch and compiled with strict warnings (-Wall -Wextra -Werror)',
+    ],
     images: ['/projects/mini-shell-1.jpg'],
     techStack: ['C', 'Unix'],
     liveUrl: null,
