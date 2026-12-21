@@ -63,3 +63,19 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
+
+/** Short list shown in the home page summary; the About page shows every group. */
+export const coreSkills = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'React Native',
+  'Tailwind CSS',
+  'Node.js',
+  'Express',
+  'Spring Boot',
+  'MySQL',
+  'MongoDB',
+  'Git',
+  'Linux',
+];

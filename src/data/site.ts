@@ -29,7 +29,7 @@ export const site = {
   },
   stats: {
     yearsExperience: 5,
-    projectsCompleted: 14,
+    projectsCompleted: 25,
     teamCollaborationMonths: 7,
   },
 } as const;
@@ -51,12 +51,12 @@ export const socialLinks: SocialLink[] = [
   { label: 'Instagram', href: 'https://instagram.com/soulaimane_hdx', icon: Instagram },
 ];
 
+/** Main navigation. Contact points at the form on the home page. */
 export const navItems = [
-  { name: 'Home', id: 'home' },
-  { name: 'Projects', id: 'projects' },
-  { name: 'Skills', id: 'skills' },
-  { name: 'Experience', id: 'experience' },
-  { name: 'Contact', id: 'contact' },
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/#contact' },
 ] as const;
 
 /** Opens external links in a new tab; leaves mailto/tel links alone. */

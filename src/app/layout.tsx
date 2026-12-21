@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import BackToTop from '@/components/BackToTop';
+import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
 import ParticleSystem from '@/components/ParticleSystem';
 import { site } from '@/data/site';
 
@@ -51,7 +54,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={inter.className}>
         <ParticleSystem />
-        <div className="relative z-10">{children}</div>
+        <div className="relative z-10">
+          <Navbar />
+          {children}
+          <Footer />
+          <BackToTop />
+        </div>
       </body>
     </html>
   );

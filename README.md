@@ -11,8 +11,8 @@ professional experience, and contact details in a responsive single-page site.
 ## Features
 
 - Responsive layout for desktop and mobile, with light and dark themes.
-- Hero, projects, skills, experience, and contact sections.
-- Project cards with screenshot carousels and an accessible details dialog.
+- Separate Home, Projects, About, and per-project pages, all statically generated.
+- Project cards with screenshot carousels, and project pages with a gallery.
 - Contact form with client-side validation, spam honeypot, and Formspree delivery.
 - SEO basics: per-page metadata, generated Open Graph image, `robots.txt`,
   `sitemap.xml`, and JSON-LD structured data.
@@ -83,19 +83,26 @@ public/               # Static files served from the site root
 
 All content lives in `src/data/`, so most updates don't touch components:
 
-- `site.ts` – name, contact details, social links, CV path, avatar, and the
-  headline stats shown in the hero and experience sections.
-- `projects.ts` – project cards. Add screenshots to `public/projects/` and
-  reference them as `/projects/<file>.jpg`. Keep images around 1280px wide.
-- `skills.ts` – skill groups.
-- `experience.ts` – work history.
+- `site.ts` – name, contact details, social links, navigation, CV path, avatar,
+  and the headline stats shown in the hero and on the About page.
+- `projects.ts` – projects. Each entry gets its own page at
+  `/projects/<slug>`; `featured: true` also shows it on the home page.
+  `longDescription` and `highlights` fill the Overview and Key Features
+  sections. Add screenshots to `public/projects/` and reference them as
+  `/projects/<file>.jpg`. Keep images around 1280px wide.
+- `skills.ts` – skill groups for the About page, plus the short `coreSkills`
+  list on the home page.
+- `experience.ts` – work history and education.
 
 The contact form posts to the Formspree endpoint defined in
 `src/components/Contact.tsx`.
 
 ## Pages
 
-- `/` – Main portfolio page
+- `/` – Home: hero, featured projects, a short about section, and the contact form
+- `/projects` – All projects, with category filters
+- `/projects/<slug>` – One page per project, generated from `projects.ts`
+- `/about` – Experience, education, skills, and the CV
 - `/privacy` – Privacy policy
 - `/terms` – Terms of service
 

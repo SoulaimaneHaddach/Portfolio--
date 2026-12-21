@@ -5,8 +5,10 @@ export interface Project {
   title: string;
   /** One or two sentences shown on the card. */
   description: string;
-  /** Optional longer write-up shown in the details dialog. */
+  /** Optional longer write-up shown on the project page. */
   longDescription?: string;
+  /** Optional key features, listed on the project page. */
+  highlights?: string[];
   images: string[];
   techStack: string[];
   liveUrl: string | null;
@@ -28,6 +30,11 @@ export const projects: Project[] = [
     title: 'Doctor Finder',
     description:
       'A healthcare platform that helps patients find doctors by location and specialty, explore doctor profiles, and book appointments easily.',
+    highlights: [
+      'Search for doctors by location and specialty',
+      'Browse detailed doctor profiles',
+      'Book appointments easily',
+    ],
     images: [
       '/projects/doctor-finder-1.jpg',
       '/projects/doctor-finder-2.jpg',
@@ -45,6 +52,12 @@ export const projects: Project[] = [
     description: 'A responsive weather app with real-time forecasts and a clean, modern UI.',
     longDescription:
       'The Weather Dashboard is a responsive web application that provides real-time weather data and a detailed 5-day forecast for any city worldwide. Built with React, TypeScript, Tailwind CSS, and Webpack, it offers a clean interface, smooth performance, and accurate data powered by the OpenWeatherMap API.',
+    highlights: [
+      'Real-time weather for any city worldwide',
+      'Detailed 5-day forecast',
+      'Live data from the OpenWeatherMap API',
+      'Responsive interface built with React, TypeScript, and Tailwind CSS',
+    ],
     images: [
       '/projects/weather-dashboard-1.jpg',
       '/projects/weather-dashboard-2.jpg',
@@ -63,6 +76,13 @@ export const projects: Project[] = [
       'A real-time Tic-Tac-Toe game with AI opponents, ranked matches, and online multiplayer.',
     longDescription:
       'Play against an AI opponent on Easy, Medium, or Hard without creating an account. Signing in unlocks ranked play, a personal dashboard, and real-time multiplayer over WebSockets (STOMP and SockJS). The React frontend manages state with the Context API and is tested with Jest and React Testing Library; the Java backend is built with Maven and stores data in MySQL.',
+    highlights: [
+      'Play an AI opponent on Easy, Medium, or Hard, no account needed',
+      'Ranked matches and a personal dashboard after signing in',
+      'Real-time online multiplayer over WebSockets (STOMP and SockJS)',
+      'State managed with the Context API, tested with Jest and React Testing Library',
+      'Java backend built with Maven, with data stored in MySQL',
+    ],
     images: [
       '/projects/tic-tac-toe-1.jpg',
       '/projects/tic-tac-toe-2.jpg',
@@ -72,7 +92,7 @@ export const projects: Project[] = [
     liveUrl: 'https://takigame.netlify.app',
     githubUrl: 'https://github.com/SoulaimaneHaddach/Tic-Tac-Toe-Game',
     category: 'fullstack',
-    featured: true,
+    featured: false,
   },
   {
     slug: 'localmind',
@@ -80,6 +100,11 @@ export const projects: Project[] = [
     description: 'A private AI chat application that runs language models directly in the browser.',
     longDescription:
       "LocalMind is a browser-based AI application that runs language models locally using WebGPU. It focuses on privacy by keeping conversations on the user's device, with no external AI API required for inference. The goal is to make AI more private, accessible, and able to run without a remote processing server.",
+    highlights: [
+      'Runs language models in the browser with WebGPU',
+      "Conversations stay on the user's device",
+      'No external AI API needed for inference',
+    ],
     images: ['/projects/localmind-1.jpg'],
     techStack: ['Next.js', 'TypeScript', 'Transformers.js', 'WebGPU', 'IndexedDB'],
     liveUrl: null,
@@ -93,12 +118,19 @@ export const projects: Project[] = [
     description: 'A full-stack digital menu platform for cafés and restaurants.',
     longDescription:
       'Nomi modernizes the dining experience by bringing digital menus to café and restaurant tables. Business owners manage products, categories, prices, descriptions, images, and translations from a private dashboard. Customers browse responsive menus through public links or QR codes, with support for multiple languages including Arabic (RTL). A dedicated administrator dashboard handles business activation, suspension, and menu view tracking, alongside secure authentication and account recovery.',
+    highlights: [
+      'Owners manage products, categories, prices, descriptions, images, and translations',
+      'Customers open menus from a public link or QR code',
+      'Multi-language menus, including Arabic (RTL)',
+      'Admin dashboard for business activation, suspension, and menu view tracking',
+      'Secure authentication and account recovery',
+    ],
     images: ['/projects/nomi-1.jpg', '/projects/nomi-2.jpg', '/projects/nomi-3.jpg'],
     techStack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'Prisma', 'MySQL'],
     liveUrl: 'https://nomisoul.netlify.app/',
     githubUrl: 'https://github.com/SoulaimaneHaddach/Nomi',
     category: 'fullstack',
-    featured: false,
+    featured: true,
   },
   {
     slug: 'mini-shell',
@@ -114,3 +146,7 @@ export const projects: Project[] = [
     featured: true,
   },
 ];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}

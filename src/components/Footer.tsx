@@ -47,12 +47,12 @@ export default function Footer() {
           <nav aria-label="Footer">
             <h2 className="mb-6 text-lg font-bold text-slate-900 dark:text-white">Quick Links</h2>
             <ul className="space-y-3">
-              {navItems.map(({ name, id }) => (
-                <li key={id}>
-                  <a href={`/#${id}`} className={linkClassName}>
+              {navItems.map(({ name, href }) => (
+                <li key={href}>
+                  <Link href={href} className={linkClassName}>
                     {linkAccent}
                     {name}
-                  </a>
+                  </Link>
                 </li>
               ))}
               {legalLinks.map(({ name, href }) => (

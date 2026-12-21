@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, ExternalLink, Github, Star } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Github, Star } from 'lucide-react';
 import { categoryLabels, type Project } from '@/data/projects';
 import { prefersReducedMotion } from '@/lib/motion';
 
@@ -11,10 +12,9 @@ const VISIBLE_TECH_COUNT = 4;
 
 interface ProjectCardProps {
   project: Project;
-  onOpenDetails: (project: Project) => void;
 }
 
-export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   const { images, techStack } = project;
   const [imageIndex, setImageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -32,6 +32,7 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
 
   const showImage = (index: number) => setImageIndex((index + images.length) % images.length);
   const hiddenTechCount = techStack.length - VISIBLE_TECH_COUNT;
+  const projectHref = `/projects/${project.slug}`;
 
   return (
     <article
@@ -105,7 +106,11 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">{project.title}</h3>
+        <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
+          <Link href={projectHref} className="transition-colors hover:text-slate-600 dark:hover:text-slate-300">
+            {project.title}
+          </Link>
+        </h3>
         <p className="mb-4 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
           {project.description}
         </p>
@@ -124,13 +129,14 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
         </ul>
 
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-4 text-sm font-semibold dark:border-slate-700">
-          <button
-            type="button"
-            onClick={() => onOpenDetails(project)}
-            className="text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          <Link
+            href={projectHref}
+            aria-label={`View ${project.title} project`}
+            className="group/link flex items-center gap-1.5 text-slate-900 transition-colors hover:text-slate-600 dark:text-white dark:hover:text-slate-300"
           >
-            Details
-          </button>
+            View project
+            <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
+          </Link>
 
           {project.liveUrl && (
             <a

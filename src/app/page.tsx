@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import BackToTop from '@/components/BackToTop';
+import AboutTeaser from '@/components/AboutTeaser';
 import Contact from '@/components/Contact';
-import Experience from '@/components/Experience';
-import Footer from '@/components/Footer';
+import FeaturedProjects from '@/components/FeaturedProjects';
 import Hero from '@/components/Hero';
-import Navbar from '@/components/Navbar';
-import Projects from '@/components/Projects';
-import Skills from '@/components/Skills';
 import { site, socialLinks } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -34,16 +30,12 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-      <Navbar />
       <main className="min-h-screen overflow-x-hidden">
         <Hero />
-        <Projects />
-        <Skills />
-        <Experience />
+        <FeaturedProjects />
+        <AboutTeaser />
         <Contact />
       </main>
-      <Footer />
-      <BackToTop />
     </>
   );
 }
