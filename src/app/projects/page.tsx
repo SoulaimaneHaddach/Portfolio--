@@ -6,7 +6,7 @@ import ProjectGrid from '@/components/ProjectGrid';
 import SectionHeading from '@/components/SectionHeading';
 import { pageMetadata } from '@/lib/metadata';
 
-const description = 'Web, mobile, desktop, AI, and systems projects, from full-stack platforms to a Unix shell written in C.';
+const description = 'Web, mobile, desktop, and systems projects, from full-stack platforms to a Unix shell written in C.';
 
 export const metadata: Metadata = pageMetadata({ title: 'Projects', description, path: '/projects' });
 
