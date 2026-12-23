@@ -1,4 +1,4 @@
-export type ProjectCategory = 'fullstack' | 'frontend' | 'ai' | 'systems';
+export type ProjectCategory = 'fullstack' | 'frontend' | 'ai' | 'desktop' | 'systems';
 
 export interface Project {
   slug: string;
@@ -21,10 +21,38 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   fullstack: 'Full-Stack',
   frontend: 'Frontend',
   ai: 'AI & ML',
+  desktop: 'Desktop',
   systems: 'Systems',
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'notchlet',
+    title: 'notchlet',
+    description:
+      'A Dynamic Island for the MacBook notch, with music, a focus timer, a file shelf, and two little friends in the menu bar.',
+    longDescription:
+      'notchlet is a native macOS app that turns the MacBook notch into a small live space, inspired by the Dynamic Island on iPhone. Move the mouse over the notch and the island grows; move away and it shrinks back. It is built in Swift with no third-party libraries, using SwiftUI to draw and AppKit for the windows above the menu bar. It collects no data and runs in the macOS App Sandbox.',
+    highlights: [
+      'Shows and controls music from Spotify and Apple Music, with colors that follow the album cover',
+      'Focus timer with a countdown next to the notch',
+      'File shelf: drag files onto the notch, then out into another app',
+      'Next calendar event, camera mirror, keep-awake button, and charging animation',
+      'Two friends, each a cat or a robot, that walk, sleep, and play in the menu bar',
+      'Follows the Reduce Motion accessibility setting',
+    ],
+    images: [
+      '/projects/notchlet-1.jpg',
+      '/projects/notchlet-2.jpg',
+      '/projects/notchlet-3.jpg',
+      '/projects/notchlet-4.jpg',
+    ],
+    techStack: ['Swift', 'SwiftUI', 'AppKit', 'macOS'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/SoulaimaneHaddach/islandOS_notch',
+    category: 'desktop',
+    featured: false,
+  },
   {
     slug: 'doctor-finder',
     title: 'Doctor Finder',
