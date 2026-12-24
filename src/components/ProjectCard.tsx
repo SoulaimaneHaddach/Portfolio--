@@ -12,9 +12,10 @@ const VISIBLE_TECH_COUNT = 4;
 
 interface ProjectCardProps {
   project: Project;
+  imageHeight?: string;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCardProps) {
   const { images, techStack } = project;
   const [imageIndex, setImageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -36,13 +37,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article
-      className="card group flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-slate-300 dark:hover:border-slate-700"
+      className="card group relative isolate flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-slate-300 dark:hover:border-slate-700"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
+      <div className={`relative ${imageHeight} overflow-hidden bg-slate-100 dark:bg-slate-800`}>
         {images.map((src, index) => (
           <Image
             key={src}
@@ -73,7 +74,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             <button
               type="button"
               onClick={() => showImage(imageIndex - 1)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
               aria-label={`Previous ${project.title} screenshot`}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -81,13 +82,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             <button
               type="button"
               onClick={() => showImage(imageIndex + 1)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
               aria-label={`Next ${project.title} screenshot`}
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
+            <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
               {images.map((src, index) => (
                 <button
                   key={src}
@@ -107,7 +108,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
-          <Link href={projectHref} className="transition-colors hover:text-slate-600 dark:hover:text-slate-300">
+          <Link
+            href={projectHref}
+            className="transition-colors after:absolute after:inset-0 hover:text-slate-600 dark:hover:text-slate-300"
+          >
             {project.title}
           </Link>
         </h3>
@@ -132,7 +136,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <Link
             href={projectHref}
             aria-label={`View ${project.title} project`}
-            className="group/link flex items-center gap-1.5 text-slate-900 transition-colors hover:text-slate-600 dark:text-white dark:hover:text-slate-300"
+            className="group/link relative z-10 flex items-center gap-1.5 text-slate-900 transition-colors hover:text-slate-600 dark:text-white dark:hover:text-slate-300"
           >
             View project
             <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
@@ -143,7 +147,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link flex items-center gap-1.5 text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+              className="group/link relative z-10 flex items-center gap-1.5 text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             >
               <ExternalLink className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
               Live demo
@@ -155,7 +159,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+              className="relative z-10 flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
               Code

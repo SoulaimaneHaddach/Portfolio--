@@ -22,7 +22,7 @@ export default function FeaturedProjects() {
         <ul className="mx-auto grid max-w-[1216px] gap-6 md:grid-cols-2">
           {featuredProjects.map((project) => (
             <li key={project.slug} className="reveal">
-              <ProjectCard project={project} />
+              <ProjectCard project={project} imageHeight="h-48 lg:h-64" />
             </li>
           ))}
         </ul>
