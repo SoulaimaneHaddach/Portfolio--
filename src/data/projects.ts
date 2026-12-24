@@ -14,6 +14,7 @@ export interface Project {
   highlights?: string[];
   demo?: ProjectDemo;
   images: string[];
+  imageLabel?: 'screenshot' | 'preview';
   techStack: string[];
   liveUrl: string | null;
   githubUrl: string | null;
@@ -144,6 +145,33 @@ export const projects: Project[] = [
     },
     category: 'desktop',
     featured: true,
+  },
+  {
+    slug: 'clipboard-manager',
+    title: 'Clipboard Manager',
+    description:
+      'A Windows clipboard manager that saves the text you copy, so you can search it, pin it, and use it again.',
+    longDescription:
+      'Clipboard Manager is a Windows desktop app that keeps a history of the text you copy. It checks the clipboard every half second, saves new text in a local SQLite database, and lists it in a dark interface where you can search, copy again, pin, or delete each item. It is one of my old projects, brought back to life with a better design, a cleaner structure, and more features. It is built with C# and WPF on .NET 10.',
+    highlights: [
+      'Saves the text you copy automatically and skips text that is already in the list',
+      'Keeps the history in a local SQLite database, so it is still there after a restart',
+      'Search that filters the list while you type',
+      'Pin important items, which come first when the app opens',
+      'Copy an old item back to the clipboard or delete it with one click',
+      'Dark interface built with WPF',
+    ],
+    images: [
+      '/projects/clipboard-manager-1.jpg',
+      '/projects/clipboard-manager-2.jpg',
+      '/projects/clipboard-manager-3.jpg',
+    ],
+    imageLabel: 'preview',
+    techStack: ['C#', '.NET 10', 'WPF', 'SQLite'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/SoulaimaneHaddach/Clipboard-Monitoring',
+    category: 'desktop',
+    featured: false,
   },
   {
     slug: 'nomi',

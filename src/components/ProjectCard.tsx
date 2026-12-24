@@ -16,7 +16,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCardProps) {
-  const { images, techStack } = project;
+  const { images, imageLabel = 'screenshot', techStack } = project;
   const [imageIndex, setImageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const hasCarousel = images.length > 1;
@@ -48,7 +48,7 @@ export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCa
           <Image
             key={src}
             src={src}
-            alt={`${project.title} screenshot ${index + 1} of ${images.length}`}
+            alt={`${project.title} ${imageLabel} ${index + 1} of ${images.length}`}
             aria-hidden={index !== imageIndex}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -75,7 +75,7 @@ export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCa
               type="button"
               onClick={() => showImage(imageIndex - 1)}
               className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
-              aria-label={`Previous ${project.title} screenshot`}
+              aria-label={`Previous ${project.title} ${imageLabel}`}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -83,7 +83,7 @@ export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCa
               type="button"
               onClick={() => showImage(imageIndex + 1)}
               className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-white/60 bg-black/30 p-1.5 text-white transition-colors hover:bg-black/50"
-              aria-label={`Next ${project.title} screenshot`}
+              aria-label={`Next ${project.title} ${imageLabel}`}
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -94,7 +94,7 @@ export default function ProjectCard({ project, imageHeight = 'h-48' }: ProjectCa
                   key={src}
                   type="button"
                   onClick={() => showImage(index)}
-                  aria-label={`Show screenshot ${index + 1}`}
+                  aria-label={`Show ${imageLabel} ${index + 1}`}
                   aria-current={index === imageIndex}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     index === imageIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/75'

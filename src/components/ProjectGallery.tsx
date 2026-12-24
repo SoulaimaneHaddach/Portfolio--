@@ -4,17 +4,18 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import DemoVideo from './DemoVideo';
-import type { ProjectDemo } from '@/data/projects';
+import type { Project, ProjectDemo } from '@/data/projects';
 
 const DEMO_INDEX = -1;
 
 interface ProjectGalleryProps {
   title: string;
   images: string[];
+  imageLabel?: Project['imageLabel'];
   demo?: ProjectDemo;
 }
 
-export default function ProjectGallery({ title, images, demo }: ProjectGalleryProps) {
+export default function ProjectGallery({ title, images, imageLabel = 'screenshot', demo }: ProjectGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(demo ? DEMO_INDEX : 0);
   const itemCount = images.length + (demo ? 1 : 0);
   const thumbnailClass = (index: number) =>
@@ -32,7 +33,7 @@ export default function ProjectGallery({ title, images, demo }: ProjectGalleryPr
           <Image
             key={src}
             src={src}
-            alt={`${title} screenshot ${index + 1} of ${images.length}`}
+            alt={`${title} ${imageLabel} ${index + 1} of ${images.length}`}
             aria-hidden={index !== activeIndex}
             fill
             priority={index === 0 && !demo}
@@ -47,7 +48,7 @@ export default function ProjectGallery({ title, images, demo }: ProjectGalleryPr
       {itemCount > 1 && (
         <ul
           className={`grid grid-cols-3 gap-3 ${itemCount > 4 ? 'sm:grid-cols-5' : 'sm:grid-cols-4'}`}
-          aria-label={demo ? 'Demo and screenshots' : 'Screenshots'}
+          aria-label={demo ? `Demo and ${imageLabel}s` : `Project ${imageLabel}s`}
         >
           {demo && (
             <li>
@@ -72,7 +73,7 @@ export default function ProjectGallery({ title, images, demo }: ProjectGalleryPr
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Show screenshot ${index + 1}`}
+                aria-label={`Show ${imageLabel} ${index + 1}`}
                 aria-pressed={index === activeIndex}
                 className={thumbnailClass(index)}
               >
@@ -81,6 +82,12 @@ export default function ProjectGallery({ title, images, demo }: ProjectGalleryPr
             </li>
           ))}
         </ul>
+      )}
+
+      {imageLabel === 'preview' && (
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          Previews drawn from the app&apos;s design, not screenshots.
+        </p>
       )}
     </div>
   );

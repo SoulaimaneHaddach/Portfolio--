@@ -97,7 +97,12 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             </header>
 
             <div className="motion-safe:animate-enter-up" style={{ animationDelay: '120ms' }}>
-              <ProjectGallery title={project.title} images={project.images} demo={project.demo} />
+              <ProjectGallery
+                title={project.title}
+                images={project.images}
+                imageLabel={project.imageLabel}
+                demo={project.demo}
+              />
             </div>
           </div>
 
