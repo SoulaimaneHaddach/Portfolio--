@@ -1,18 +1,23 @@
 export type ProjectCategory = 'fullstack' | 'frontend' | 'ai' | 'desktop' | 'systems';
 
+export interface ProjectDemo {
+  video: string;
+  poster: string;
+  description: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
-  /** One or two sentences shown on the card. */
   description: string;
-  /** Optional longer write-up shown on the project page. */
   longDescription?: string;
-  /** Optional key features, listed on the project page. */
   highlights?: string[];
+  demo?: ProjectDemo;
   images: string[];
   techStack: string[];
   liveUrl: string | null;
   githubUrl: string | null;
+  download?: { url: string; note: string };
   category: ProjectCategory;
   featured: boolean;
 }
@@ -110,10 +115,20 @@ export const projects: Project[] = [
       'Shows and controls music from Spotify and Apple Music, with colors that follow the album cover',
       'Focus timer with a countdown next to the notch',
       'File shelf: drag files onto the notch, then out into another app',
-      'Next calendar event, camera mirror, keep-awake button, and charging animation',
+      'Calendar page with the whole month and the events of each day',
+      'Countdown before a meeting, with a Join button for Zoom, Google Meet, Teams, Webex, and FaceTime',
+      'GitHub squares that show your activity and how many days in a row you were active',
+      'List of the last 20 texts you copied',
+      'Camera mirror, keep-awake button, and charging animation',
       'Two friends, each a cat or a robot, that walk, sleep, and play in the menu bar',
       'Follows the Reduce Motion accessibility setting',
     ],
+    demo: {
+      video: '/projects/notchlet-demo.mp4',
+      poster: '/projects/notchlet-demo.jpg',
+      description:
+        'Animated demo of notchlet, not a screen recording: the island opens to show the song, the focus timer, copied texts, GitHub squares, the calendar, the mirror, and the file shelf, and two friends dance next to it',
+    },
     images: [
       '/projects/notchlet-1.jpg',
       '/projects/notchlet-2.jpg',
@@ -123,8 +138,12 @@ export const projects: Project[] = [
     techStack: ['Swift', 'SwiftUI', 'AppKit', 'macOS'],
     liveUrl: null,
     githubUrl: 'https://github.com/SoulaimaneHaddach/islandOS_notch',
+    download: {
+      url: 'https://github.com/SoulaimaneHaddach/islandOS_notch/releases/latest',
+      note: 'Free, for macOS 14 or later. macOS blocks it the first time: go to System Settings > Privacy & Security and click Open Anyway.',
+    },
     category: 'desktop',
-    featured: false,
+    featured: true,
   },
   {
     slug: 'nomi',
