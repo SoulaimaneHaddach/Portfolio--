@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Github, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Download, ExternalLink, Github, Star } from 'lucide-react';
 import ContactCTA from '@/components/ContactCTA';
 import ProjectGallery from '@/components/ProjectGallery';
 import { categoryLabels, getProject, projects } from '@/data/projects';
@@ -11,7 +11,6 @@ interface ProjectPageProps {
   params: { slug: string };
 }
 
-// Only the projects in src/data/projects.ts exist; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -67,12 +66,18 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             </h1>
             <p className="max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">{project.description}</p>
 
-            {(project.liveUrl || project.githubUrl) && (
+            {(project.liveUrl || project.download || project.githubUrl) && (
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     Live demo
+                  </a>
+                )}
+                {project.download && (
+                  <a href={project.download.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Download
                   </a>
                 )}
                 {project.githubUrl && (
@@ -83,10 +88,15 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                 )}
               </div>
             )}
+            {project.download && (
+              <p className="mt-4 max-w-lg text-sm leading-6 text-slate-600 dark:text-slate-400">
+                {project.download.note}
+              </p>
+            )}
           </header>
 
           <div className="mb-14 motion-safe:animate-enter-up" style={{ animationDelay: '120ms' }}>
-            <ProjectGallery title={project.title} images={project.images} />
+            <ProjectGallery title={project.title} images={project.images} demo={project.demo} />
           </div>
 
           <div className="grid gap-10 lg:grid-cols-3">
