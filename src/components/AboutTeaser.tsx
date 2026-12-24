@@ -5,7 +5,6 @@ import { experiences } from '@/data/experience';
 import { coreSkills } from '@/data/skills';
 import { site } from '@/data/site';
 
-/** Home page summary of the About page. */
 export default function AboutTeaser() {
   return (
     <section id="about" className="px-4 py-20 sm:px-6 lg:px-8">

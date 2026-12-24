@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Applies the saved theme before first paint to avoid a flash of the wrong theme.
 const themeScript = `
 (function () {
   try {

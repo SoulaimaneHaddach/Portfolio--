@@ -5,7 +5,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keeps section headings clear of the fixed navbar when jumping to an anchor. */
     scroll-padding-top: 5rem;
   }
 
@@ -44,11 +43,6 @@
   }
 }
 
-/*
- * Scroll reveal, driven by CSS scroll position instead of JavaScript: content is never
- * hidden waiting for scripts to load, and browsers without scroll-driven animation
- * support (or users who prefer reduced motion) simply see it without the effect.
- */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {

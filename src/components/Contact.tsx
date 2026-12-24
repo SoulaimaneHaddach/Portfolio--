@@ -68,7 +68,6 @@ export default function Contact() {
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        // FormData includes the hidden _gotcha honeypot field Formspree uses to filter spam.
         body: new FormData(event.currentTarget),
         headers: { Accept: 'application/json' },
       });
@@ -181,7 +180,6 @@ export default function Contact() {
               placeholder="Tell me about your project..."
             />
 
-            {/* Honeypot: hidden from people, filled in by bots. */}
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
             <button

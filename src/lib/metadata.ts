@@ -8,14 +8,9 @@ const shareImage = {
   alt: `${site.name} – ${site.role}`,
 };
 
-/**
- * Metadata for a sub-page. Setting `openGraph` on a page replaces the one
- * inherited from the layout, so the shared preview image is added back here.
- */
 interface PageMetadataInput {
   title: string;
   description: string;
-  /** Path of the page, e.g. '/projects'. */
   path: string;
 }
 

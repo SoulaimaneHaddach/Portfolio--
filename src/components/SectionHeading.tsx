@@ -5,7 +5,6 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   icon?: LucideIcon;
-  /** Use 'h1' when the heading is the page title. */
   as?: 'h1' | 'h2';
 }
 

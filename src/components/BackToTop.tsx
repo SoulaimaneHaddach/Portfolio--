@@ -17,7 +17,6 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      // Smoothness comes from the CSS scroll-behavior, which honors reduced-motion settings.
       onClick={() => window.scrollTo({ top: 0 })}
       aria-label="Back to top"
       aria-hidden={!isVisible}

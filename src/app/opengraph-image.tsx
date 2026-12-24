@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { site } from '@/data/site';
 
-// Social preview card used when the site is shared (LinkedIn, X, WhatsApp, Slack...).
-// Generated at build time, so there is no image file to keep in sync.
 export const alt = `${site.name} – ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';

@@ -64,7 +64,6 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** Short list shown in the home page summary; the About page shows every group. */
 export const coreSkills = [
   'TypeScript',
   'React',

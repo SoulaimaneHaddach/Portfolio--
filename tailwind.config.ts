@@ -5,13 +5,10 @@ const config: Config = {
   darkMode: 'class',
   theme: {
     extend: {
-      // Entrance animations use `both` fill mode, so elements stay hidden during their
-      // delay. Apply them with `motion-safe:` so reduced-motion users see content at once.
       animation: {
         'fade-in': 'fade-in 0.5s ease-out both',
         'enter-up': 'enter-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
         'enter-scale': 'enter-scale 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
-        // Hard on/off blink, like a terminal cursor.
         blink: 'blink 1s steps(1, end) infinite',
       },
       keyframes: {

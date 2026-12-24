@@ -4,7 +4,6 @@ import { Download, MessageCircle, Rocket } from 'lucide-react';
 import TypingEffect from './TypingEffect';
 import { externalLinkProps, site, socialLinks } from '@/data/site';
 
-// Output of the `whoami` prompt in the hero terminal.
 const terminalLines = [
   'full-stack developer',
   `student @ ${site.education.shortName} · ${site.education.network.toLowerCase()}`,
@@ -16,7 +15,6 @@ const terminalLines = [
 
 const terminalTitle = `~/${site.name.split(' ')[0].toLowerCase()} — zsh`;
 
-// Headline numbers shown in a row under the portrait.
 const stats = [
   { value: `${site.stats.projectsCompleted}+`, label: 'Projects' },
   { value: `${site.stats.yearsExperience}+`, label: 'Years exp.' },
@@ -111,21 +109,18 @@ export default function Hero() {
             </ul>
           </div>
 
-          {/* Portrait in a terminal window: below the intro on phones, top right on large screens. */}
           <div
             className="flex justify-center motion-safe:animate-enter-scale lg:justify-end lg:self-start lg:pr-6 lg:pt-2 xl:pr-12"
             style={delay(100)}
           >
             <div className="flex flex-col items-center gap-6">
               <div className="group relative">
-                {/* Faint neutral halo behind the window. */}
                 <div
                   aria-hidden="true"
                   className="absolute -inset-16 bg-[radial-gradient(closest-side,rgba(148,163,184,0.35),transparent)] dark:bg-[radial-gradient(closest-side,rgba(148,163,184,0.14),transparent)]"
                 />
 
                 <div className="relative w-64 overflow-hidden rounded-lg border border-slate-700 bg-slate-950 font-mono shadow-2xl shadow-slate-900/25 transition-transform duration-300 group-hover:-translate-y-1 dark:shadow-black/50 sm:w-72 xl:w-80">
-                  {/* Title bar: the dots take their macOS colors on hover. */}
                   <div className="relative flex items-center gap-1.5 border-b border-slate-800 bg-slate-900 px-3 py-2.5">
                     <span className="h-3 w-3 rounded-full bg-slate-700 transition-colors duration-300 group-hover:bg-[#ff5f57]" />
                     <span className="h-3 w-3 rounded-full bg-slate-700 transition-colors duration-300 group-hover:bg-[#febc2e]" />
@@ -144,7 +139,6 @@ export default function Hero() {
                       sizes="(min-width: 1280px) 320px, (min-width: 640px) 288px, 256px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                    {/* Blends the bottom of the photo into the terminal. */}
                     <div
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/80 to-transparent"
@@ -162,7 +156,6 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Hidden on phones to keep the name near the top; the Experience section repeats these. */}
               <ul className="hidden divide-x divide-slate-200 rounded-lg border border-slate-200 bg-white/70 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70 sm:flex">
                 {stats.map(({ value, label }) => (
                   <li key={label} className="flex min-w-[6.5rem] flex-col items-center px-5 py-3">

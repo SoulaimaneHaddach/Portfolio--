@@ -6,16 +6,10 @@ import { prefersReducedMotion } from '@/lib/motion';
 
 interface CounterAnimationProps {
   end: number;
-  /** Duration in seconds. */
   duration?: number;
   suffix?: string;
 }
 
-/**
- * Counts up from 0 to `end` the first time it scrolls into view. The server-rendered
- * HTML shows the final value, so the number is correct before scripts load; it is only
- * reset to 0 if it is still below the fold, where the reset can't be seen.
- */
 export default function CounterAnimation({ end, duration = 2, suffix = '' }: CounterAnimationProps) {
   const [count, setCount] = useState(end);
   const [shouldAnimate, setShouldAnimate] = useState(false);

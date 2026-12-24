@@ -129,8 +129,6 @@ export default function ParticleSystem() {
     const handleResize = () => {
       setCanvasSize();
 
-      // Mobile browsers fire resize when the address bar shows or hides while scrolling.
-      // Only respawn particles when the width changes; otherwise keep them on screen.
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
         particles = buildParticles();

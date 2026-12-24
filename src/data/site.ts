@@ -1,9 +1,5 @@
 import { Github, Instagram, Linkedin, Mail, type LucideIcon } from 'lucide-react';
 
-/**
- * Single source of truth for personal details shown across the site.
- * Update contact info, links, and headline numbers here only.
- */
 export const site = {
   name: 'Haddach Soulaimane',
   role: 'Full-Stack Developer',
@@ -51,7 +47,6 @@ export const socialLinks: SocialLink[] = [
   { label: 'Instagram', href: 'https://instagram.com/soulaimane_hdx', icon: Instagram },
 ];
 
-/** Main navigation. Contact points at the form on the home page. */
 export const navItems = [
   { name: 'Home', href: '/' },
   { name: 'Projects', href: '/projects' },
@@ -59,7 +54,6 @@ export const navItems = [
   { name: 'Contact', href: '/#contact' },
 ] as const;
 
-/** Opens external links in a new tab; leaves mailto/tel links alone. */
 export function externalLinkProps(href: string) {
   return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }

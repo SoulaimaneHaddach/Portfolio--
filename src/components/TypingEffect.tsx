@@ -5,16 +5,10 @@ import { prefersReducedMotion } from '@/lib/motion';
 
 interface TypingEffectProps {
   texts: readonly string[];
-  /** Milliseconds per typed character; deleting runs at twice this speed. */
   typeSpeed?: number;
-  /** Milliseconds to hold a fully typed phrase before deleting it. */
   pause?: number;
 }
 
-/**
- * Cycles through phrases like a terminal. It starts with the first phrase fully
- * typed, so the line is never empty while the page loads.
- */
 export default function TypingEffect({ texts, typeSpeed = 80, pause = 2500 }: TypingEffectProps) {
   const [textIndex, setTextIndex] = useState(0);
   const [length, setLength] = useState(texts[0].length);
@@ -42,7 +36,6 @@ export default function TypingEffect({ texts, typeSpeed = 80, pause = 2500 }: Ty
 
   return (
     <>
-      {/* Screen readers get one stable phrase instead of every keystroke. */}
       <span className="sr-only">{texts[0]}</span>
       <span aria-hidden="true">
         {texts[textIndex].slice(0, length)}

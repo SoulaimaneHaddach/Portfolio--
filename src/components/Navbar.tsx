@@ -7,7 +7,6 @@ import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { navItems, site } from '@/data/site';
 
-/** Section links like '/#contact' are never "active"; page links match their route and its children. */
 function isActiveLink(href: string, pathname: string) {
   if (href === '/') return pathname === '/';
   if (href.startsWith('/#')) return false;
@@ -27,7 +26,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close the mobile menu after navigating.
   useEffect(() => setIsOpen(false), [pathname]);
 
   useEffect(() => {

@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Structured data so search engines can show a richer profile result.
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

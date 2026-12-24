@@ -25,7 +25,6 @@ export default function Experience() {
 
         <dl className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
           {stats.map(({ value, suffix, label }) => (
-            // A <div> may group each <dt>/<dd> pair inside a <dl>.
             <div key={label} className="reveal card flex flex-col-reverse p-6">
               <dt className="text-sm text-slate-600 dark:text-slate-300">{label}</dt>
               <dd className="mb-1 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
 import { site } from '@/data/site';
 
-/** Closing call to action on pages without the full contact form. */
 export default function ContactCTA() {
   return (
     <section aria-labelledby="contact-cta-title" className="px-4 pb-20 sm:px-6 lg:px-8">
