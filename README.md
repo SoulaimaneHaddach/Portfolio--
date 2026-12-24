@@ -4,7 +4,7 @@ Personal portfolio website for Soulaimane Haddach, built with Next.js, React,
 TypeScript, and Tailwind CSS. It presents selected projects, technical skills,
 professional experience, and contact details in a responsive single-page site.
 
-## Live Demo
+## Live
 
 [soulaimane-haddach.netlify.app](https://soulaimane-haddach.netlify.app)
 
